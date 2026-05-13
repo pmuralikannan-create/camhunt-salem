@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEREDIT | The Sanctuary</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #0a0a0a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* The Breathing Watermark (The Roots) */
+        .watermark {
+            position: absolute;
+            color: rgba(212, 175, 55, 0.08); /* Very faint gold */
+            font-size: 1.5rem;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            text-align: center;
+            width: 100%;
+            animation: breathWatermark 8s infinite ease-in-out;
+            z-index: 1;
+        }
+
+        /* The Source (The Center Light) */
+        .source-container {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .source-orb {
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, #f9d976 0%, #d4af37 50%, transparent 70%);
+            border-radius: 50%;
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.5);
+            animation: pulseSource 4s infinite ease-in-out;
+        }
+
+        .label {
+            margin-top: 30px;
+            color: #d4af37;
+            letter-spacing: 5px;
+            font-weight: 300;
+            opacity: 0.6;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes pulseSource {
+            0%, 100% { transform: scale(1); opacity: 0.8; box-shadow: 0 0 40px rgba(212, 175, 55, 0.4); }
+            50% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 80px rgba(212, 175, 55, 0.7); }
+        }
+
+        @keyframes breathWatermark {
+            0%, 100% { opacity: 0.03; transform: scale(1); }
+            50% { opacity: 0.12; transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="watermark">
+        Venkatados &nbsp;&nbsp; • &nbsp;&nbsp; Janaki
+    </div>
+
+    <div class="source-container">
+        <div class="source-orb"></div>
+        <div class="label">The Source</div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HEREDIT | Sovereign Sanctuary v9</title>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; background-color: #030303; color: #fff; font-family: 'Segoe UI', sans-serif; overflow: hidden; touch-action: none; }
+        .main-title { position: fixed; top: 2%; text-align: center; width: 100%; z-index: 50; pointer-events: none; }
+        .main-title h1 { color: #d4af37; font-size: 1.2rem; letter-spacing: 10px; margin: 0; text-transform: uppercase; }
+        
+        #universe { position: absolute; width: 3000px; height: 3000px; top: -1000px; left: -1000px; display: flex; justify-content: center; align-items: center; transition: transform 0.1s ease-out; }
+        .sun { width: 90px; height: 90px; background: radial-gradient(circle, #f9d976 0%, #d4af37 60%, transparent 100%); border-radius: 50%; box-shadow: 0 0 60px rgba(212, 175, 55, 0.4); z-index: 5; }
+
+        #genesis-btn { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 100; background: #d4af37; color: #000; border: none; padding: 15px 30px; border-radius: 30px; font-weight: bold; letter-spacing: 2px; }
+
+        .member-label { position: absolute; color: #fff3ca; font-size: 0.7rem; font-weight: bold; text-align: center; z-index: 15; cursor: pointer; text-shadow: 0 0 10px #d4af37; transform: translate(-50%, -50%); white-space: nowrap; }
+        .branch-line { position: absolute; height: 1px; background: linear-gradient(to right, #d4af37, transparent); transform-origin: left center; z-index: 1; top: 50%; left: 50%; }
+
+        #vault { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 85%; max-width: 400px; background: rgba(5,5,5,0.98); border: 1px solid #d4af37; padding: 20px; border-radius: 15px; z-index: 200; display: none; text-align: center; }
+        #vault.active { display: block; }
+        
+        .gold-btn { background: none; border: 1px solid #d4af37; color: #d4af37; padding: 8px 15px; border-radius: 20px; cursor: pointer; font-size: 0.6rem; font-weight: bold; text-transform: uppercase; margin: 5px; }
+    </style>
+</head>
+<body>
+    <div class="main-title">
+        <h1>HEREDIT SOVEREIGN</h1>
+        <p style="color:#666; font-size:0.4rem; letter-spacing:4px;">MOBILE GENESIS v9</p>
+    </div>
+
+    <div id="universe">
+        <button id="genesis-btn" onclick="startGenesis()">START LINEAGE</button>
+        <div class="sun" id="sun-core" style="display:none;"></div>
+    </div>
+
+    <div id="vault">
+        <div style="display:flex; justify-content: center; margin-bottom:15px;">
+            <button class="gold-btn" onclick="editNode()">EDIT</button>
+            <button class="gold-btn" onclick="introduceMember()">INTRODUCE</button>
+        </div>
+        <h2 id="v-name" style="color:#d4af37; margin:0; font-size:1rem; text-transform:uppercase;"></h2>
+        <div id="v-rel" style="font-size:0.5rem; color:#888; margin-top:5px; font-weight:bold;"></div>
+        
+        <button onclick="closeVault()" style="margin-top:20px; background:none; border:1px solid #333; color:#555; width:100%; padding:10px; border-radius:5px; font-size:0.6rem;">SEAL CHAMBER</button>
+    </div>
+
+    <script>
+        let nodes = JSON.parse(localStorage.getItem('heredit_v9')) || [];
+        let activeIdx = null;
+
+        window.onload = () => { if(nodes.length > 0) render(); };
+
+        function save() { localStorage.setItem('heredit_v9', JSON.stringify(nodes)); }
+
+        function startGenesis() {
+            const name = prompt("Enter Name of the Source (Self):");
+            if (name) { nodes.push({ name, rel: "SOURCE", orbit: 140, angle: -90 }); save(); render(); }
+        }
+
+        function introduceMember() {
+            const owner = nodes[activeIdx].name;
+            const name = prompt(`Full Name for introduction to ${owner}'s orbit:`);
+            if (!name) return;
+
+            // --- STEP-BY-STEP RELATIONSHIP LOGIC ---
+            const rootType = prompt("Relationship Type?\n1: Great-Great\n2: Great\n3: Grand\n4: Parent/Sibling\n5: Children/Spouse");
+            const gender = prompt("Person is:\n1: Male\n2: Female");
+            
+            let relLabel = "";
+            let orbit = 240;
+
+            // Logic Tree
+            if (rootType == "3") { // Grand
+                relLabel = (gender == "1" ? "GRANDFATHER" : "GRANDMOTHER");
+                orbit = 480;
+            } else if (rootType == "4") { // Parent/Sibling
+                const detail = prompt("Specific Role:\n1: Father/Mother\n2: Brother\n3: Sister");
+                if (detail == "1") { relLabel = (gender == "1" ? "FATHER" : "MOTHER"); orbit = 340; }
+                else {
+                    const chrono = prompt("Chronology:\n1: Elder\n2: Younger\n3: 1st/2nd/etc.");
+                    relLabel = (chrono == "1" ? "ELDER " : chrono == "2" ? "YOUNGER " : "CHRONO ") + (detail == "2" ? "BROTHER" : "SISTER");
+                    orbit = 240;
+                }
+            } else if (rootType == "5") { // Children/Spouse
+                relLabel = (gender == "1" ? "SON/HUSBAND" : "DAUGHTER/WIFE");
+                orbit = 160;
+            } else { relLabel = "LINEAGE"; orbit = 550; }
+
+            nodes.push({ name, rel: relLabel, orbit, angle: (nodes.length * 35) - 90 });
+            save(); render();
+        }
+
+        function render() {
+            document.getElementById('genesis-btn').style.display = 'none';
+            document.getElementById('sun-core').style.display = 'block';
+            const uni = document.getElementById('universe');
+            document.querySelectorAll('.member-label, .branch-line').forEach(el => el.remove());
+
+            nodes.forEach((n, i) => {
+                const branch = document.createElement('div');
+                branch.className = 'branch-line';
+                branch.style.transform = `rotate(${n.angle}deg)`;
+                branch.style.width = (n.orbit - 45) + "px";
+                uni.appendChild(branch);
+
+                const label = document.createElement('div');
+                label.className = 'member-label';
+                label.innerHTML = `${n.name}<br><small style="color:#d4af37; font-size:0.4rem;">${n.rel}</small>`;
+                const rad = n.angle * (Math.PI / 180);
+                label.style.left = `calc(50% + ${Math.cos(rad) * n.orbit}px)`;
+                label.style.top = `calc(50% + ${Math.sin(rad) * n.orbit}px)`;
+                label.onclick = () => { activeIdx = i; openVault(); };
+                uni.appendChild(label);
+            });
+        }
+
+        function openVault() {
+            document.getElementById('v-name').innerText = nodes[activeIdx].name;
+            document.getElementById('v-rel').innerText = nodes[activeIdx].rel;
+            document.getElementById('vault').classList.add('active');
+        }
+
+        function editNode() {
+            const n = prompt("Edit Full Name:", nodes[activeIdx].name);
+            if (n) { nodes[activeIdx].name = n; save(); render(); closeVault(); }
+        }
+
+        function closeVault() { document.getElementById('vault').classList.remove('active'); }
+
+        // MOBILE PAN LOGIC
+        let isDragging = false, startX, startY, scrollLeft, scrollTop;
+        document.body.onmousedown = (e) => { isDragging = true; startX = e.pageX; startY = e.pageY; scrollLeft = window.scrollX; scrollTop = window.scrollY; };
+        document.body.onmousemove = (e) => { if (!isDragging) return; window.scrollTo(scrollLeft - (e.pageX - startX), scrollTop - (e.pageY - startY)); };
+        document.body.onmouseup = () => isDragging = false;
+        // Touch Support
+        document.body.ontouchstart = (e) => { isDragging = true; startX = e.touches[0].pageX; startY = e.touches[0].pageY; scrollLeft = window.scrollX; scrollTop = window.scrollY; };
+        document.body.ontouchmove = (e) => { if (!isDragging) return; window.scrollTo(scrollLeft - (e.touches[0].pageX - startX), scrollTop - (e.touches[0].pageY - startY)); };
+    </script>
+</body>
+</html>

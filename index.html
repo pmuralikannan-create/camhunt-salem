@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CAMHUNT | CCTV Forensic Intelligence</title>
+    <script src="https://cdn.tailwindcss.com?v=56.0"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        html { scroll-behavior: smooth; }
+        .glass { background: rgba(255, 255, 255, 0.01); backdrop-filter: blur(25px); border: 1px solid rgba(255, 255, 255, 0.05); }
+        .rescue-gold { border: 2px solid #eab308; background: rgba(234, 179, 8, 0.04); box-shadow: 0 0 50px -15px rgba(234, 179, 8, 0.3); }
+        .auth-platinum { border: 2px solid #94a3b8; background: rgba(148, 163, 184, 0.04); box-shadow: 0 0 50px -15px rgba(148, 163, 184, 0.3); }
+        .stack-icon { height: 32px; width: auto; opacity: 0.8; filter: drop-shadow(0 0 5px rgba(59, 130, 246, 0.5)); }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased pb-24">
+
+    <header class="fixed top-0 left-0 w-full py-4 px-6 border-b border-slate-900 bg-slate-950/95 backdrop-blur-md z-[1000]">
+        <div class="flex justify-between items-center max-w-7xl mx-auto">
+            <div class="flex items-center space-x-3">
+                <svg class="h-9 w-9" viewBox="0 0 100 100" fill="none"><path d="M50 5L18 18V45C18 68 32 88 50 95C68 88 82 68 82 45V18L50 5Z" stroke="#3b82f6" stroke-width="6"/><circle cx="50" cy="45" r="8" fill="#3b82f6"/></svg>
+                <div class="flex flex-col font-black italic text-white"><span class="text-xl leading-none uppercase tracking-tighter font-black">CAMHUNT</span><span class="text-[6px] text-blue-500 tracking-[0.4em] uppercase">Forensic Intelligence</span></div>
+            </div>
+            <div class="bg-blue-600/10 px-3 py-1.5 rounded-full border border-blue-500/20 flex items-center space-x-2">
+                <img src="https://www.vectorlogo.zone/logos/google_cloud/google_cloud-icon.svg" class="h-3">
+                <span class="text-[8px] font-black uppercase text-blue-400 tracking-widest italic">Partner</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="h-28"></div>
+
+    <section class="py-12 px-6 max-w-7xl mx-auto text-center">
+        <h1 class="text-4xl md:text-7xl font-black text-white mb-6 uppercase italic leading-tight">80% OF <span class="text-blue-500 not-italic">CCTV SYSTEMS</span><br>FAIL IN SILENCE.</h1>
+        <p class="text-slate-500 text-[10px] md:text-[12px] uppercase tracking-[0.5em] mb-16 italic font-bold">Verified Forensic Audits for Admissible Evidence & Integrity.</p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 items-start text-left">
+            <div class="glass p-6 rounded-3xl border-t-2 border-t-slate-700 flex flex-col h-full"><h3 class="text-slate-500 font-bold text-[7px] uppercase tracking-widest mb-1">Model 01</h3><p class="text-lg font-black text-white mb-4 uppercase">SITE AUDIT</p><p class="text-2xl font-black text-blue-500 mb-6">₹1,500</p><button onclick="triggerPay('1500', 'Audit')" class="bg-white text-black py-3 rounded-xl font-black text-[9px] uppercase">Book Now</button></div>
+            <div class="glass p-6 rounded-3xl border-t-2 border-t-blue-800 flex flex-col h-full"><h3 class="text-blue-500 font-bold text-[7px] uppercase tracking-widest mb-1">Model 02</h3><p class="text-lg font-black text-white mb-4 uppercase">SENTINEL AI</p><p class="text-2xl font-black text-blue-400 mb-6">₹499<span class="text-xs">/MO</span></p><button onclick="triggerPay('499', 'Sentinel')" class="bg-blue-600 text-white py-3 rounded-xl font-black text-[9px] uppercase">Activate</button></div>
+            <div class="glass p-6 rounded-3xl border-t-2 border-t-blue-500 flex flex-col h-full"><h3 class="text-blue-400 font-bold text-[7px] uppercase tracking-widest mb-1">Model 03</h3><p class="text-lg font-black text-white mb-4 uppercase">HEARTBEAT</p><p class="text-2xl font-black text-white mb-6">₹599<span class="text-xs">/MO</span></p><button onclick="triggerPay('599', 'Heartbeat')" class="bg-blue-500 text-white py-3 rounded-xl font-black text-[9px] uppercase">Install</button></div>
+            <div class="rescue-gold p-6 rounded-3xl flex flex-col h-full relative"><h3 class="text-yellow-500 font-bold text-[7px] uppercase tracking-widest mb-1">Model 04</h3><p class="text-lg font-black text-white mb-4 uppercase">RESCUE</p><p class="text-2xl font-black text-white mb-6">₹1,500</p><button onclick="processRequest('1500', 'Rescue')" class="bg-yellow-600 text-black py-3 rounded-xl font-black text-[9px] uppercase">Search Lab</button></div>
+            <div class="auth-platinum p-6 rounded-3xl flex flex-col h-full relative"><h3 class="text-slate-400 font-bold text-[7px] uppercase tracking-widest mb-1">Model 05</h3><p class="text-lg font-black text-white mb-4 uppercase">AUTHENTICATE</p><p class="text-2xl font-black text-white mb-6">₹3,500</p><button onclick="processRequest('3500', 'Authenticate')" class="bg-slate-200 text-black py-3 rounded-xl font-black text-[9px] uppercase">Legal Auth</button></div>
+        </div>
+    </section>
+
+    <section class="py-12 px-6 max-w-5xl mx-auto border-t border-slate-900">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div>
+                <i class="fas fa-fingerprint text-blue-500 text-2xl mb-4"></i>
+                <h4 class="text-xs font-black uppercase text-white mb-2">Integrity Hashing</h4>
+                <p class="text-[10px] text-slate-500 leading-relaxed italic">Data verified via MD5 & SHA-256 signatures for 100% untampered evidence.</p>
+            </div>
+            <div>
+                <i class="fas fa-file-contract text-blue-500 text-2xl mb-4"></i>
+                <h4 class="text-xs font-black uppercase text-white mb-2">Admissible Reports</h4>
+                <p class="text-[10px] text-slate-500 leading-relaxed italic">Findings formatted for legal submission and court-room testimony standards.</p>
+            </div>
+            <div>
+                <i class="fas fa-cloud-shield text-blue-500 text-2xl mb-4"></i>
+                <h4 class="text-xs font-black uppercase text-white mb-2">Secure Ingestion</h4>
+                <p class="text-[10px] text-slate-500 leading-relaxed italic">Encrypted cloud-based intake with professional chain-of-custody protocols.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="custom-quote" class="py-16 px-6 max-w-3xl mx-auto">
+        <div class="glass p-8 rounded-3xl border-t-2 border-t-blue-500">
+            <h2 class="text-xl font-black text-white mb-2 uppercase italic">Lab Intake Triage</h2>
+            <p class="text-[9px] text-blue-500 uppercase tracking-widest mb-6 font-bold">New Analysis Request</p>
+            <form class="space-y-4 text-left">
+                <div>
+                    <label class="text-[9px] uppercase font-bold text-slate-500">Device Model & Specs</label>
+                    <input type="text" placeholder="e.g. Hikvision NVR / Dahua / iPhone 15" class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-sm text-white focus:border-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="text-[9px] uppercase font-bold text-slate-500">Case Description / Issue</label>
+                    <textarea placeholder="Specify retrieval requirement or incident logs needed..." class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-sm text-white focus:border-blue-500 outline-none" rows="3"></textarea>
+                </div>
+                <button type="button" onclick="window.location.href='https://wa.me/918072346673?text=Lab%20Intake%20Submission'" class="w-full bg-blue-600 text-white py-4 rounded-xl font-black text-[10px] uppercase tracking-widest">Submit for Review</button>
+            </form>
+        </div>
+    </section>
+
+    <a href="https://wa.me/918072346673?text=Forensic%20Query" class="fixed bottom-8 right-8 bg-blue-600 w-14 h-14 rounded-full flex items-center justify-center shadow-2xl z-[2000]"><i class="fab fa-whatsapp text-white text-2xl"></i></a>
+
+    <footer class="py-20 px-8 border-t border-slate-900 text-center">
+        <p class="text-[9px] font-black text-blue-500 uppercase tracking-[0.5em] mb-12 italic">Verified Open Source Stack</p>
+        <div class="flex justify-center items-center gap-10">
+            <img src="https://www.vectorlogo.zone/logos/opencv/opencv-icon.svg" class="stack-icon" alt="OpenCV">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzOTYgMTAwIiBmaWxsPSIjZmZmIj48cGF0aCBkPSJNOTUuMSAyNS4xaC03NS45djI0LjloNjguNXYyNC45aC02OC41djI1LjFoLTI0Ljl2LTc1LjloMTAwLjh6TTIwNC41IDI1LjFoLTc1Ljl2MjQuOWg2OC41djI0LjloLTY4LjV2MjUuMWgtMjQuOXYtNzUuOWgxMDAuOHpNMjkxLjYgOTQuOXYtNjkuOGgtMjQuOXY2OS44aDI0Ljl6TTM5NiA5NC45di02OS44aC0yNC45djY5LjhIMzk2eiIvPjwvc3ZnPg==" class="stack-icon" alt="FFmpeg">
+            <img src="https://www.vectorlogo.zone/logos/tensorflow/tensorflow-icon.svg" class="stack-icon" alt="TensorFlow">
+            <img src="https://www.vectorlogo.zone/logos/python/python-icon.svg" class="stack-icon" alt="Python">
+        </div>
+        
+        <div class="mt-12 space-y-2">
+            <p class="text-[9px] text-slate-400 font-bold uppercase tracking-[0.2em]">Inway Enterprises</p>
+            <p class="text-[8px] text-slate-600 font-medium max-w-xs mx-auto leading-relaxed">
+                196/2, Gokul Nagar Phase II, Ayyanar Kovil Kadu,<br>
+                Chinnatirupathi, Salem - 636008
+            </p>
+            <p class="text-[9px] text-blue-500/50 font-black uppercase tracking-[0.3em] pt-4">
+                MSME: UDYAM-TN-20-0231572
+            </p>
+            <p class="text-[7px] text-slate-800 font-black uppercase tracking-[1.5em] mt-8">
+                CAMHUNT FORENSIC LABS &copy; 2026
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function triggerPay(amt, m) { window.location.href = `upi://pay?pa=pmuralikannan-2@okhdfcbank&pn=Murali%20Kannan&am=${amt}&cu=INR&tn=Camhunt_${m}`; }
+        function processRequest(amt, m) {
+            triggerPay(amt, m);
+            setTimeout(() => { window.open(`https://wa.me/918072346673?text=${encodeURIComponent('INTAKE: '+m)}`, '_blank'); }, 3000);
+        }
+    </script>
+</body>
+</html>
